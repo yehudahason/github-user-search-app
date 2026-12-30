@@ -1,11 +1,22 @@
-export async function fetchUser(username: string, signal: AbortSignal | null) {
-  const res = await fetch(`https://api.github.com/users/${username}`, {
-    signal,
-  });
+import type { GithubUser } from "../types";
 
-  if (!res.ok) {
+export async function fetchUser(username: string, signal: AbortSignal): Promise<GithubUser> {
+  const response = await fetch(
+    `https://api.github.com/users/${encodeURIComponent(username)}`,
+    { signal },
+  );
+
+  if (response.status === 404) {
     throw new Error("User not found");
   }
 
-  return await res.json();
+  if (response.status === 403 || response.status === 429) {
+    throw new Error("GitHub API rate limit reached");
+  }
+
+  if (!response.ok) {
+    throw new Error("Unable to load GitHub user");
+  }
+
+  return response.json() as Promise<GithubUser>;
 }

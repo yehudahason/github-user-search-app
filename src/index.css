@@ -124,29 +124,68 @@
   letter-spacing: 2.5px;
 }
 
+/* Consistent keyboard focus, including Windows high contrast mode. */
+:where(a, button, input):focus-visible {
+  outline: 2px solid #0068df;
+  outline-offset: 3px;
+}
+
+.dark :where(a, button, input):focus-visible {
+  outline-color: #60abff;
+}
+
+.profile-icon {
+  filter: brightness(0) saturate(100%) invert(20%) sepia(40%) saturate(1200%)
+    hue-rotate(10deg) brightness(75%) contrast(100%);
+}
+
+.dark .profile-icon {
+  filter: brightness(0) invert(1);
+}
+
 .attribution {
   letter-spacing: 0.5px;
-  bottom: 1px;
   font-size: 0.9rem;
   text-align: center;
   padding: 1rem;
-  color: rgb(209, 154, 82);
+  color: #8b5b20;
 }
 
-/* Links */
 .attribution a {
   margin: 0 0.25rem;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
   font-weight: 600;
-  color: rgb(210, 93, 50);
+  color: #a83d17;
 }
 
-.attribution a:hover {
-  opacity: 0.5;
+.dark .attribution {
+  color: #d19a52;
 }
 
-/* Separator dot */
-.separator {
-  margin: 0 0.5rem;
-  opacity: 0.6;
+.dark .attribution a {
+  color: #f19068;
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input):focus-visible,
+  .dark :where(a, button, input):focus-visible {
+    outline-color: Highlight;
+  }
+
+  a,
+  .attribution a {
+    text-decoration: underline;
+  }
+
+  button {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  form div {
+    transition: none;
+  }
 }
