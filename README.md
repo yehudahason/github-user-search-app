@@ -84,5 +84,3 @@ npm run deploy
 ## Author
 
 Coded by [Yehuda Hason](https://github.com/yehudahason).
-
-- Frontend Mentor: [@yehudahason](https://www.frontendmentor.io/profile/yehudahason)
